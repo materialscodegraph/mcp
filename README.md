@@ -1,5 +1,7 @@
 # MaterialsCodeGraph MCP Server
 
+[![MaterialsCodeGraph MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.materialscodegraph/mcg/badges/score.svg)](https://glama.ai/mcp/connectors/com.materialscodegraph/mcg)
+
 Quoted simulations for AI agents over the [Model Context Protocol (MCP)](https://modelcontextprotocol.io): Quantum ESPRESSO 7.5 DFT and GPUMD v4.7 molecular dynamics on rented GPUs, and ngspice analog array reads.
 
 | Resource | Link |
