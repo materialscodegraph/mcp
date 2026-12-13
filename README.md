@@ -1,6 +1,6 @@
 # MaterialsCodeGraph MCP Server
 
-Quoted simulations for AI agents over the [Model Context Protocol (MCP)](https://modelcontextprotocol.io): Quantum ESPRESSO DFT and GPUMD molecular dynamics on rented GPUs, thermal transport, and device and cure models.
+Quoted simulations for AI agents over the [Model Context Protocol (MCP)](https://modelcontextprotocol.io): Quantum ESPRESSO 7.5 DFT, GPUMD v4.7 molecular dynamics, and ngspice on rented GPUs.
 
 | Resource | Link |
 |---|---|
@@ -13,7 +13,7 @@ Quoted simulations for AI agents over the [Model Context Protocol (MCP)](https:/
 ## How it works
 
 1. Inspect and price for free with `mcg_catalog`, `mcg_rates`, `mcg_stage`, and `mcg_quote`. Stage custom atomic structures (`slots/structure`) and receive a binding token ceiling, estimated wall time, and liability summary before any hardware starts.
-2. Launch with `mcg_run` or `mcg_sweep` on Quantum ESPRESSO 7.5 (`pw.x` on GPU, GPL-2.0-or-later), GPUMD v4.7 (GPL-3.0-or-later), or the thermal, device, and cure engines. Each run is charged in tokens (0.001 USD each) under the billing policy the quote states, never more than its binding quote.
+2. Launch with `mcg_run` on Quantum ESPRESSO 7.5 (`pw.x` on GPU, GPL-2.0-or-later), GPUMD v4.7 (GPL-3.0-or-later), or ngspice (`mcg_catalog` lists the kinds open to your account; additional engines and `mcg_sweep` are open by invitation). Each run is charged in tokens (0.001 USD each) under the billing policy the quote states, never more than its binding quote.
 3. Inspect and share with `mcg_get_run`, `mcg_fetch_artifacts`, and `mcg_get_artifact`. Every run writes a typed artifact manifest with path, byte count, stage, and SHA-256 digest. Traced kinds also record an [OpenMaterials](https://openmaterials.ai/) quantity node. The owner can share a run by link. Where the run's licenses allow it, a guest with the link sees the record and its files. Files of a run on or producing the caller's own potential stay with the owner.
 
 ## Connect an MCP client
@@ -47,14 +47,16 @@ claude mcp add --transport http materialscodegraph https://api.materialscodegrap
 
 Point your client at `https://api.materialscodegraph.com/mcp` with header `Authorization: Bearer <your mcg_sk_ key>`. Not every client expands environment variables in JSON config files. If you paste the key into a local config file, keep that file out of version control.
 
-## Available tools (19)
+## Available tools (17 open to new accounts)
 
 | Group | Tools | Cost |
 |---|---|---|
 | Catalog and pricing | `mcg_catalog`, `mcg_rates`, `mcg_clusters`, `mcg_stage`, `mcg_quote` | Free (no hardware starts) |
-| Execution | `mcg_run`, `mcg_sweep`, `mcg_get_sweep`, `mcg_cancel_run` | Charged under the billing policy the quote states, never more than the quote |
+| Execution | `mcg_run`, `mcg_cancel_run` | Charged under the billing policy the quote states, never more than the quote |
 | Inspection and artifacts | `mcg_list_runs`, `mcg_get_run`, `mcg_fetch_artifacts`, `mcg_get_artifact` | Free |
 | Studies and organization | `mcg_list_studies`, `mcg_get_study`, `mcg_study_members`, `mcg_update_study`, `mcg_delete_study`, `mcg_archive` | Free |
+
+`mcg_sweep` and `mcg_get_sweep` are in preview, by invitation.
 
 ## Published benchmarks
 
